@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Precision Studio Bento — Light Daylight Default */
+:root {
+  --bg-canvas: #f3f5fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaeff8;
+  --bg-inset: #f8fafd;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --accent-primary: #3730a3;
+  --accent-bright: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-cyan: #0369a1;
+  --accent-amber: #b45309;
+
+  --ep-verified-bg: #dcfce7;
+  --ep-verified-fg: #14532d;
+  --ep-verified-solid: #16a34a;
+
+  --ep-inferred-bg: #dbeafe;
+  --ep-inferred-fg: #1e3a8a;
+  --ep-inferred-solid: #2563eb;
+
+  --ep-missing-bg: #fef3c7;
+  --ep-missing-fg: #78350f;
+  --ep-missing-solid: #d97706;
+
+  --ep-gap-bg: #ffe4e6;
+  --ep-gap-fg: #881337;
+  --ep-gap-solid: #e11d48;
+
+  --nav-bg: rgba(243, 245, 250, 0.86);
+  --dot-color: rgba(55, 48, 163, 0.11);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(15, 23, 42, 0.07);
+  --card-shadow-hover: 0 8px 30px -6px rgba(55, 48, 163, 0.16);
+}
+
+/* Precision Studio Bento — Obsidian Dark Mode */
+html.dark,
+[data-theme="dark"] {
+  --bg-canvas: #070b14;
+  --bg-surface: #0f1624;
+  --bg-subtle: #172033;
+  --bg-inset: #0b111e;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+
+  --accent-primary: #6366f1;
+  --accent-bright: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.18);
+  --accent-cyan: #38bdf8;
+  --accent-amber: #fbbf24;
+
+  --ep-verified-bg: rgba(22, 163, 74, 0.22);
+  --ep-verified-fg: #86efac;
+  --ep-verified-solid: #22c55e;
+
+  --ep-inferred-bg: rgba(37, 99, 235, 0.24);
+  --ep-inferred-fg: #bfdbfe;
+  --ep-inferred-solid: #60a5fa;
+
+  --ep-missing-bg: rgba(217, 119, 6, 0.22);
+  --ep-missing-fg: #fde68a;
+  --ep-missing-solid: #fbbf24;
+
+  --ep-gap-bg: rgba(225, 29, 72, 0.24);
+  --ep-gap-fg: #fda4af;
+  --ep-gap-solid: #fb7185;
+
+  --nav-bg: rgba(7, 11, 20, 0.86);
+  --dot-color: rgba(129, 140, 248, 0.12);
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 32px -8px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover: 0 12px 34px -6px rgba(99, 102, 241, 0.26);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.024em;
+}
+
+.tabular,
+code,
+kbd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Precision Studio Background Dot Field */
+.bg-studio-dots {
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Elevated Bento Card Base */
+.bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+/* Subtle Pulse & Packet Dash Animations (GPU / SVG Stroke only) */
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-ring 2.2s ease-in-out infinite;
+}
+
+@keyframes flow-packet {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-flow-line {
+  stroke-dasharray: 7 7;
+  animation: flow-packet 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-live-dot,
+  .animate-flow-line {
+    animation: none !important;
+  }
+}
